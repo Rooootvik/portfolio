@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rutvik Waghmare — engineering portfolio
 
-## Getting Started
+Personal engineering portfolio focused on AI evaluation, machine learning and reproducible software systems. The site is designed for GitHub Pages at <https://rooootvik.github.io/portfolio/>.
 
-First, run the development server:
+## Local development
 
-```bash
+Requires Node.js 22 or newer. There are no third-party runtime or development dependencies.
+
+```sh
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000/portfolio/>. To check and preview the deployable output:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm test
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The local server is a development preview only, bound to localhost. Stop it with Ctrl+C. Set `PORT=3001` if needed.
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- `site/index.html`: accessible, semantic static page with public project evidence and professional summaries.
+- `site/assets/`: self-contained styles, theme control and recorded-fixture interaction.
+- `scripts/`: dependency-free build and preview commands.
+- `tests/`: document, link, evidence and build checks using Node's built-in test runner.
+- `.github/workflows/pages.yml`: checks pull requests and deploys the verified `dist/` artifact from `main`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The previous Next.js template is retained in Git history. This version uses static HTML/CSS/JavaScript rather than a client-rendered framework because it has no server-side functionality. All main content and navigation work without JavaScript; theme switching and fixture selection progressively enhance the page.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+In repository Settings → Pages → Build and deployment → Source, choose **GitHub Actions**. Merge a verified pull request to `main`, then inspect the Pages workflow and live URL. Generated `dist/` files are not committed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Editorial policy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The regression demonstration uses recorded synthetic fixtures from LLM Regression Gate v0.2.0, not a live model run. Professional case studies describe technical scope without publishing private work artifacts or attributing agent-generated code as upstream contributions. Employment information and academic achievements are owner-provided. Verify them before publication. Contact uses the owner's public GitHub and LinkedIn links, not a simulated submission form.
